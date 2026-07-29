@@ -247,12 +247,17 @@ def figure_edit(axes, parent=None):
         # re-generate legend, if checkbox is checked
         if generate_legend:
             draggable = None
-            ncols = 1
+            legend_kwargs = {'ncols': 1}
             if axes.legend_ is not None:
                 old_legend = axes.get_legend()
                 draggable = old_legend._draggable is not None
-                ncols = old_legend._ncols
-            new_legend = axes.legend(ncols=ncols)
+                legend_kwargs.update(
+                    loc=old_legend._loc,
+                    bbox_to_anchor=old_legend.get_bbox_to_anchor(),
+                    mode=old_legend._mode,
+                    ncols=old_legend._ncols,
+                )
+            new_legend = axes.legend(**legend_kwargs)
             if new_legend:
                 new_legend.set_draggable(draggable)
 
