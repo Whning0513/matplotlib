@@ -729,10 +729,10 @@ section of the docstring.
 rcParams
 ^^^^^^^^
 
-rcParams can be referenced with the custom ``:rc:`` role:
-:literal:`:rc:\`foo\`` yields ``rcParams["foo"] = 'default'``, which is a link
-to the :file:`matplotlibrc` file description.
-
+rcParams can be referenced with the custom ``:rc:`` and ``:rcd:`` roles:
+:literal:`:rc:`foo`` yields ``rcParams["foo"]`` as a link to the
+:file:`matplotlibrc` file description. Use :literal:`:rcd:`foo`` when the
+default value should be displayed as well.
 Setters and getters
 -------------------
 
