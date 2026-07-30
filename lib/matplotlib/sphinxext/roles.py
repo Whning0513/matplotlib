@@ -96,7 +96,7 @@ _RC_WILDCARD_LINK_MAPPING = {
 
 def _rcparam_role(name, rawtext, text, lineno, inliner, options=None, content=None):
     """
-    Sphinx role ``:rc:`` to highlight and link ``rcParams`` entries.
+    Sphinx roles ``:rc:`` and ``:rcd:`` highlight and link ``rcParams`` entries.
 
     Usage: Give the desired ``rcParams`` key as parameter.
 
@@ -116,7 +116,7 @@ def _rcparam_role(name, rawtext, text, lineno, inliner, options=None, content=No
 
     # The default backend would be printed as "agg", but that's not correct (as
     # the default is actually determined by fallback).
-    if text in rcParamsDefault and text != "backend":
+    if name == "rcd" and text in rcParamsDefault and text != "backend":
         node_list.extend([
             nodes.Text(' (default: '),
             nodes.literal('', repr(rcParamsDefault[text])),
@@ -154,6 +154,7 @@ def _mpltype_role(name, rawtext, text, lineno, inliner, options=None, content=No
 
 def setup(app):
     app.add_role("rc", _rcparam_role)
+    app.add_role("rcd", _rcparam_role)
     app.add_role("mpltype", _mpltype_role)
     app.add_node(
         _QueryReference,
