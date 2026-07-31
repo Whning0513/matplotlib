@@ -629,6 +629,14 @@ Supported properties are
         """
         Set the url for the artist.
 
+        Backends that support hyperlinks, such as SVG and PDF, embed this URL in
+        the rendered artist. For example, a legend entry can be linked by setting
+        the URL on its text before saving the figure::
+
+            legend = ax.legend()
+            legend.get_texts()[0].set_url("https://example.com")
+            fig.savefig("figure.svg")
+
         Parameters
         ----------
         url : str
